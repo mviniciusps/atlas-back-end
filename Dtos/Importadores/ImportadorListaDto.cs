@@ -4,7 +4,6 @@ public sealed class ImportadorListaDto
 {
     public int IdImportador { get; set; }
     public string RazaoSocial { get; set; } = string.Empty;
-    public string? NomeFantasia { get; set; }
     public List<EstabelecimentoListaDto> Estabelecimentos { get; set; } = [];
 }
 

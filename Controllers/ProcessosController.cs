@@ -67,7 +67,7 @@ public class ProcessosController : ControllerBase
         return Ok(processos);
     }
 
-    // Cria um processo para um estabelecimento ativo do importador.
+    // Cria um processo para um estabelecimento cadastrado do importador.
     [HttpPost]
     public async Task<IActionResult> Criar(
         [FromBody] ProcessoCadastroDto dados,
@@ -87,10 +87,22 @@ public class ProcessosController : ControllerBase
 
         if (estabelecimento is null)
         {
-            return NotFound("Estabelecimento ativo não encontrado.");
+            return NotFound("Estabelecimento não encontrado.");
         }
 
         var numeroProcesso = dados.NumeroProcesso.Trim();
+
+        if (string.IsNullOrWhiteSpace(numeroProcesso))
+        {
+            return BadRequest("Informe o número do processo.");
+        }
+
+        var situacao = dados.Situacao.Trim();
+
+        if (string.IsNullOrWhiteSpace(situacao))
+        {
+            return BadRequest("Informe a situação do processo.");
+        }
 
         // Evita repetir o número dentro do mesmo estabelecimento.
         var processoJaExiste = await _context.Processos
@@ -118,9 +130,8 @@ public class ProcessosController : ControllerBase
             ConhecimentoMaster = dados.ConhecimentoMaster?.Trim(),
             ConhecimentoHouse = dados.ConhecimentoHouse?.Trim(),
             Modal = dados.Modal?.Trim(),
-            Desembaraco = dados.Desembaraco,
             RecintoAlfandegado = dados.RecintoAlfandegado?.Trim(),
-            Situacao = dados.Situacao.Trim()
+            Situacao = situacao
         };
 
         _context.Processos.Add(processoNovo);
@@ -148,16 +159,22 @@ public class ProcessosController : ControllerBase
         }
 
         //Atribuição de processos editaveis, automaticos ficam intactos
-        processo?.ReferenciaCliente = dados.ReferenciaCliente?.Trim();
-        processo?.PrevisaoChegada = dados.PrevisaoChegada;
-        processo?.Exportador = dados.Exportador?.Trim();
-        processo?.Observacoes = dados.Observacoes?.Trim();
-        processo?.ConhecimentoMaster = dados.ConhecimentoMaster?.Trim();
-        processo?.ConhecimentoHouse = dados.ConhecimentoHouse?.Trim();
-        processo?.Modal = dados.Modal?.Trim();
-        processo?.Desembaraco = dados.Desembaraco;
-        processo?.RecintoAlfandegado = dados.RecintoAlfandegado?.Trim();
-        processo?.Situacao = dados.Situacao.Trim();
+        var situacao = dados.Situacao.Trim();
+
+        if (string.IsNullOrWhiteSpace(situacao))
+        {
+            return BadRequest("Informe a situação do processo.");
+        }
+
+        processo.ReferenciaCliente = dados.ReferenciaCliente?.Trim();
+        processo.PrevisaoChegada = dados.PrevisaoChegada;
+        processo.Exportador = dados.Exportador?.Trim();
+        processo.Observacoes = dados.Observacoes?.Trim();
+        processo.ConhecimentoMaster = dados.ConhecimentoMaster?.Trim();
+        processo.ConhecimentoHouse = dados.ConhecimentoHouse?.Trim();
+        processo.Modal = dados.Modal?.Trim();
+        processo.RecintoAlfandegado = dados.RecintoAlfandegado?.Trim();
+        processo.Situacao = situacao;
 
         await _context.SaveChangesAsync(cancellationToken);
 

@@ -27,6 +27,8 @@ public class DocumentosController : ControllerBase
             ".png",
             ".tif",
             ".tiff",
+            ".msg",
+            ".eml",
         };
 
     private static readonly HashSet<string> StatusConferenciaPermitidos =
@@ -78,6 +80,8 @@ public class DocumentosController : ControllerBase
                 ContentType = documento.ContentType,
                 TamanhoBytes = documento.TamanhoBytes,
                 IncluirNaDuimp = documento.IncluirNaDuimp,
+                Identificacao = documento.Identificacao,
+                HabilitarAoParceiro = documento.HabilitarAoParceiro,
                 StatusConferencia = documento.StatusConferencia,
                 DataUpload = documento.DataUpload,
             })
@@ -167,6 +171,10 @@ public class DocumentosController : ControllerBase
             TamanhoBytes = arquivo.Length,
             CaminhoArmazenamento = caminhoRelativo,
             IncluirNaDuimp = dados.IncluirNaDuimp,
+            Identificacao = string.IsNullOrWhiteSpace(dados.Identificacao)
+                ? null
+                : dados.Identificacao.Trim(),
+            HabilitarAoParceiro = dados.HabilitarAoParceiro,
         };
 
         try
@@ -222,6 +230,34 @@ public class DocumentosController : ControllerBase
         }
 
         documento.IncluirNaDuimp = dados.IncluirNaDuimp;
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return NoContent();
+    }
+
+    [HttpPut("{idDocumento:int}/metadados")]
+    public async Task<IActionResult> AtualizarMetadados(
+        long idProcesso,
+        int idDocumento,
+        [FromBody] DocumentoMetadadosAtualizacaoDto dados,
+        CancellationToken cancellationToken)
+    {
+        var documento = await _context.DocumentoProcessos
+            .SingleOrDefaultAsync(
+                item => item.IdDocumento == idDocumento
+                    && item.IdProcesso == idProcesso,
+                cancellationToken);
+
+        if (documento is null)
+        {
+            return NotFound("Documento não encontrado neste processo.");
+        }
+
+        documento.Identificacao = string.IsNullOrWhiteSpace(dados.Identificacao)
+            ? null
+            : dados.Identificacao.Trim();
+        documento.HabilitarAoParceiro = dados.HabilitarAoParceiro;
+
         await _context.SaveChangesAsync(cancellationToken);
 
         return NoContent();
@@ -408,6 +444,8 @@ public class DocumentosController : ControllerBase
             ContentType = documento.ContentType,
             TamanhoBytes = documento.TamanhoBytes,
             IncluirNaDuimp = documento.IncluirNaDuimp,
+            Identificacao = documento.Identificacao,
+            HabilitarAoParceiro = documento.HabilitarAoParceiro,
             StatusConferencia = documento.StatusConferencia,
             DataUpload = documento.DataUpload,
         };

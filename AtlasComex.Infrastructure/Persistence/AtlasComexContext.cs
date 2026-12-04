@@ -111,6 +111,7 @@ public partial class AtlasComexContext : DbContext
             entity.Property(e => e.DataUpload)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysutcdatetime())", "DF_DocumentoProcesso_DataUpload");
+            entity.Property(e => e.Identificacao).HasMaxLength(200);
             entity.Property(e => e.NomeArquivo).HasMaxLength(260);
             entity.Property(e => e.StatusConferencia)
                 .HasMaxLength(30)

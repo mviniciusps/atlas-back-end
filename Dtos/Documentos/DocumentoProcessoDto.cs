@@ -11,5 +11,7 @@
         public bool IncluirNaDuimp { get; set; }
         public string StatusConferencia { get; set; } = string.Empty;
         public DateTime DataUpload { get; set; }
+        public string? Identificacao { get; set; }
+        public bool HabilitarAoParceiro { get; set; }
     }
 }

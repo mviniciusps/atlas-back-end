@@ -39,17 +39,17 @@
           <AssociatedConnUserName />
           <FullPath>003_GestaoDocumentosProcesso.sql</FullPath>
         </FileNode>
-        <FileNode Name="004_DuimpRascunho.sql.sql">
+        <FileNode Name="004_DuimpRascunho.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:MARCUS\SQLEXPRESS:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>MARCUS\SQLEXPRESS</AssociatedConnSrvName>
           <AssociatedConnUserName />
-          <FullPath>004_DuimpRascunho.sql.sql</FullPath>
+          <FullPath>004_DuimpRascunho.sql</FullPath>
         </FileNode>
-        <FileNode Name="005_CorrigeNomeImportador.sql.sql">
+        <FileNode Name="005_CorrigeNomeImportador.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:MARCUS\SQLEXPRESS:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>MARCUS\SQLEXPRESS</AssociatedConnSrvName>
           <AssociatedConnUserName />
-          <FullPath>005_CorrigeNomeImportador.sql.sql</FullPath>
+          <FullPath>005_CorrigeNomeImportador.sql</FullPath>
         </FileNode>
         <FileNode Name="006_CargaDuimp.sql">
           <AssociatedConnectionMoniker />
@@ -63,11 +63,23 @@
           <AssociatedConnUserName />
           <FullPath>007_EnderecoEstabelecimentoImportador.sql</FullPath>
         </FileNode>
-        <FileNode Name="008_ReduzEnderecoEstabelecimento.sql.sql">
+        <FileNode Name="008_ReduzEnderecoEstabelecimento.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:MARCUS\SQLEXPRESS:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>MARCUS\SQLEXPRESS</AssociatedConnSrvName>
           <AssociatedConnUserName />
-          <FullPath>008_ReduzEnderecoEstabelecimento.sql.sql</FullPath>
+          <FullPath>008_ReduzEnderecoEstabelecimento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="009_CorrigeStatusConferenciaDocumento.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>009_CorrigeStatusConferenciaDocumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="010_RemoveNomeFantasiaImportador.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>010_RemoveNomeFantasiaImportador.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

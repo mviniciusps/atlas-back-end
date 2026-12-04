@@ -24,8 +24,6 @@ namespace atlas_back_end.Dtos.Processos
         [StringLength(20)]
         public string? Modal { get; set; }
 
-        public DateOnly? Desembaraco { get; set; }
-
         [StringLength(150)]
         public string? RecintoAlfandegado { get; set; }
 

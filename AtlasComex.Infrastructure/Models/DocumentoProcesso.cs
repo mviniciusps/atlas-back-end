@@ -25,5 +25,9 @@ public partial class DocumentoProcesso
 
     public string StatusConferencia { get; set; } = null!;
 
+    public string? Identificacao { get; set; }
+
+    public bool HabilitarAoParceiro { get; set; }
+
     public virtual Processo IdProcessoNavigation { get; set; } = null!;
 }

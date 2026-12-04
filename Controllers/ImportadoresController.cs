@@ -30,7 +30,7 @@ public class ImportadoresController : ControllerBase
         _logger = logger;
     }
 
-    // Lista importadores ativos e seus estabelecimentos ativos para montar as abas do frontend.
+    // Lista importadores ativos e os estabelecimentos cadastrados para as abas do frontend.
     [HttpGet]
     public async Task<ActionResult<List<ImportadorListaDto>>> Listar(
         CancellationToken cancellationToken)
@@ -43,9 +43,7 @@ public class ImportadoresController : ControllerBase
             {
                 IdImportador = importador.IdImportador,
                 RazaoSocial = importador.RazaoSocial,
-                NomeFantasia = importador.NomeFantasia,
                 Estabelecimentos = importador.EstabelecimentoImportadors
-                    //.Where(estabelecimento => estabelecimento.Ativo)
                     .Select(estabelecimento => new EstabelecimentoListaDto
                     {
                         IdEstabelecimento = estabelecimento.IdEstabelecimento,
@@ -241,7 +239,13 @@ public class ImportadoresController : ControllerBase
                     estabelecimento.Cnpj
                         .Where(char.IsAsciiLetterOrDigit)
                         .Select(char.ToUpperInvariant)
-                        .ToArray())
+                        .ToArray()),
+                Cep = string.IsNullOrWhiteSpace(estabelecimento.Cep)
+                    ? null
+                    : new string(
+                        estabelecimento.Cep
+                            .Where(char.IsAsciiDigit)
+                            .ToArray())
             })
             .ToList();
 
@@ -252,6 +256,12 @@ public class ImportadoresController : ControllerBase
         {
             return BadRequest(
                 "Cada CNPJ deve ter 12 letras ou números, seguidos de 2 dígitos.");
+        }
+
+        if (estabelecimentos.Any(estabelecimento =>
+                estabelecimento.Cep is not null && estabelecimento.Cep.Length != 8))
+        {
+            return BadRequest("O CEP deve conter 8 dígitos.");
         }
 
         var cnpjs = estabelecimentos
@@ -276,7 +286,6 @@ public class ImportadoresController : ControllerBase
         var importador = new Importador
         {
             RazaoSocial = dados.RazaoSocial.Trim(),
-            NomeFantasia = dados.NomeFantasia?.Trim(),
             Ativo = true
         };
 
@@ -292,12 +301,24 @@ public class ImportadoresController : ControllerBase
                     Bairro = estabelecimento.Dados.Bairro?.Trim(),
                     Municipio = estabelecimento.Dados.Municipio?.Trim(),
                     Uf = estabelecimento.Dados.Uf?.Trim().ToUpperInvariant(),
-                    Cep = estabelecimento.Dados.Cep?.Trim()
+                    Cep = estabelecimento.Cep
                 });
         }
 
         _context.Importadors.Add(importador);
-        await _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException erro)
+            when (erro.InnerException is Microsoft.Data.SqlClient.SqlException sqlErro
+                && sqlErro.Number is 2601 or 2627)
+        {
+            _logger.LogInformation(
+                erro,
+                "Tentativa concorrente de cadastrar CNPJ já existente.");
+            return Conflict("Um ou mais CNPJs já estão cadastrados.");
+        }
 
         return Created(
             "/api/importadores",

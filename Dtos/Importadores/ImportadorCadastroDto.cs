@@ -8,9 +8,6 @@ public sealed class ImportadorCadastroDto
     [StringLength(200)]
     public string RazaoSocial { get; set; } = string.Empty;
 
-    [StringLength(200)]
-    public string? NomeFantasia { get; set; }
-
     [Required]
     [MinLength(1)]
     public List<EstabelecimentoCadastroDto> Estabelecimentos { get; set; } = [];
