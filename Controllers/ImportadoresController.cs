@@ -223,7 +223,7 @@ public class ImportadoresController : ControllerBase
     // Cria o importador e seus CNPJs em uma única operação.
     [HttpPost]
     public async Task<IActionResult> Criar(
-        [FromBody] ImportadorCadastroDto dados,
+        [FromBody] ImportadorCadastroDto dados, //Oriundo do corpo da requisiçao HTTP, precisa ser do tipo ImportadorCadastroDto
         CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(dados.RazaoSocial))
@@ -285,7 +285,7 @@ public class ImportadoresController : ControllerBase
 
         var importador = new Importador
         {
-            RazaoSocial = dados.RazaoSocial.Trim(),
+            RazaoSocial = dados.RazaoSocial.Trim().ToUpperInvariant(),
             Ativo = true
         };
 
@@ -295,11 +295,11 @@ public class ImportadoresController : ControllerBase
                 new EstabelecimentoImportador
                 {
                     Cnpj = estabelecimento.Cnpj,
-                    Logradouro = estabelecimento.Dados.Logradouro?.Trim(),
-                    NumeroEndereco = estabelecimento.Dados.NumeroEndereco?.Trim(),
-                    ComplementoEndereco = estabelecimento.Dados.ComplementoEndereco?.Trim(),
-                    Bairro = estabelecimento.Dados.Bairro?.Trim(),
-                    Municipio = estabelecimento.Dados.Municipio?.Trim(),
+                    Logradouro = estabelecimento.Dados.Logradouro?.Trim().ToUpperInvariant(),
+                    NumeroEndereco = estabelecimento.Dados.NumeroEndereco?.Trim().ToUpperInvariant(),
+                    ComplementoEndereco = estabelecimento.Dados.ComplementoEndereco?.Trim().ToUpperInvariant(),
+                    Bairro = estabelecimento.Dados.Bairro?.Trim().ToUpperInvariant(),
+                    Municipio = estabelecimento.Dados.Municipio?.Trim().ToUpperInvariant(),
                     Uf = estabelecimento.Dados.Uf?.Trim().ToUpperInvariant(),
                     Cep = estabelecimento.Cep
                 });
